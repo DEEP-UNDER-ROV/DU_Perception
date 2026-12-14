@@ -3,12 +3,12 @@
 * All rights reserved.
 *
 *
-* Unless specified otherwise this code examples are released under 
-* Creative Commons CC BY-NC-ND 4.0 license (free for non-commercial use). 
+* Unless specified otherwise this code examples are released under
+* Creative Commons CC BY-NC-ND 4.0 license (free for non-commercial use).
 * Details may be found here: https://creativecommons.org/licenses/by-nc-nd/4.0/
 *
 *
-* If you are interested in using this code commercially, 
+* If you are interested in using this code commercially,
 * please contact us.
 *
 * THIS SOFTWARE IS PROVIDED BY Jacobs Robotics ``AS IS'' AND ANY
@@ -41,11 +41,11 @@
 class RemapperPipeline
 {
 public:
-    RemapperPipeline(rclcpp::Node* node, 
-                     const std::string& side, 
+    RemapperPipeline(rclcpp::Node* node,
+                     const std::string& side,
                      const std::string& map_path,
                      const std::string& in_topic,
-                     const std::string& out_topic) 
+                     const std::string& out_topic)
         : node_(node), side_(side)
     {
         if (!rectifier_.loadMap(map_path)) {
@@ -54,19 +54,27 @@ public:
         }
         camera_info_ = rectifier_.getCameraInfo();
 
+        encoding_ = node_->get_parameter("image.encoding").as_string();
+        if (encoding_ != "mono8" && encoding_ != "bgr8" &&
+            encoding_ != "rgb8" && encoding_ != "passthrough") {
+            RCLCPP_WARN(node_->get_logger(), "[%s] Unknown encoding '%s', using passthrough",
+                side_.c_str(), encoding_.c_str());
+            encoding_ = "passthrough";
+        }
+
         image_transport::ImageTransport it(node_->shared_from_this());
-        
+
         std::string transport_hint = node_->get_parameter("image_transport").as_string();
         image_transport::TransportHints hints(node_, transport_hint);
 
         pub_ = it.advertiseCamera(out_topic, 1);
 
-        RCLCPP_INFO(node_->get_logger(), "[%s] Subscribing to: %s (Transport: %s)", 
-            side_.c_str(), in_topic.c_str(), transport_hint.c_str());
+        RCLCPP_INFO(node_->get_logger(), "[%s] Subscribing to: %s (Transport: %s, Encoding: %s)",
+            side_.c_str(), in_topic.c_str(), transport_hint.c_str(), encoding_.c_str());
 
         sub_ = it.subscribe(
             in_topic,
-            rmw_qos_profile_sensor_data, // Best Effort QoS
+            rmw_qos_profile_sensor_data,
             &RemapperPipeline::callback,
             this,
             &hints
@@ -76,9 +84,11 @@ public:
 private:
     void callback(const sensor_msgs::msg::Image::ConstSharedPtr& msg)
     {
+        const bool passthrough = (encoding_ == "passthrough");
+
         cv_bridge::CvImageConstPtr cv_ptr;
         try {
-            cv_ptr = cv_bridge::toCvShare(msg, "bgr8");
+            cv_ptr = cv_bridge::toCvShare(msg, passthrough ? std::string() : encoding_);
         } catch (cv_bridge::Exception& e) {
             RCLCPP_ERROR(node_->get_logger(), "cv_bridge exception: %s", e.what());
             return;
@@ -86,7 +96,7 @@ private:
 
         if (rectifier_(cv_ptr->image, out_image_.image)) {
             out_image_.header = cv_ptr->header;
-            out_image_.encoding = "bgr8";
+            out_image_.encoding = passthrough ? msg->encoding : encoding_;
             camera_info_.header = cv_ptr->header;
             pub_.publish(*out_image_.toImageMsg(), camera_info_);
         }
@@ -94,6 +104,7 @@ private:
 
     rclcpp::Node* node_;
     std::string side_;
+    std::string encoding_;
     jir_rectification_remap_lib::RectificationRemapper rectifier_;
     sensor_msgs::msg::CameraInfo camera_info_;
     cv_bridge::CvImage out_image_;
@@ -102,28 +113,28 @@ private:
     image_transport::Subscriber sub_;
 };
 
-class ModularRemapperNode : public rclcpp::Node 
+class ModularRemapperNode : public rclcpp::Node
 {
 public:
     ModularRemapperNode() : Node("jir_image_remapper")
     {
         this->declare_parameter("stereo", false);
         this->declare_parameter("image_transport", "raw");
+        this->declare_parameter("image.encoding", "mono8");
         this->declare_parameter("left_map", "");
         this->declare_parameter("right_map", "");
-        
+
         this->declare_parameter("left_input_topic", "in_left");
         this->declare_parameter("right_input_topic", "in_right");
         this->declare_parameter("left_output_topic", "out_left_rect/image_raw");
         this->declare_parameter("right_output_topic", "out_right_rect/image_raw");
     }
 
-    void initialize() 
+    void initialize()
     {
         bool is_stereo = this->get_parameter("stereo").as_bool();
-        
+
         auto left_map = this->get_parameter("left_map").as_string();
-        
         auto left_in = this->get_parameter("left_input_topic").as_string();
         auto left_out = this->get_parameter("left_output_topic").as_string();
 
