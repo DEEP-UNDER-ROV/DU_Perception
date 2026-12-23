@@ -19,7 +19,7 @@
   <arg name="use_camera" default="true" description="Start the RealSense driver, ignored when use_sim is true"/>
   <arg name="use_depth_estimation" default="true"/>
   <arg name="use_streamer" default="true"/>
-  <arg name="use_apriltag" default="true"/>
+  <arg name="use_apriltag" default="false"/>
   <arg name="use_tag_velocity" default="true"/>
   <arg name="use_sim" default="false"/>
 
