@@ -1,9 +1,9 @@
 <launch>
-  <arg name="config_path" default="$(find-pkg-share defraction_map_finder)/config/infra1_config.yaml"
-       description="path to pinax camera config yaml"/>
-  <arg name="output_mask_path" default="$(find-pkg-share defraction_map_finder)/mask/infra1_mask.png"
-       description="path to write the generated pinax mask png"/>
+  <arg name="param_dir" default="$(find-pkg-share defraction_map_finder)/config"/>
+  <arg name="camera_file" default="infra1_config.yaml" description="Pinax camera config, resolved inside param_dir"/>
+  <arg name="mask_dir" default="$(find-pkg-share defraction_map_finder)/mask"/>
+  <arg name="mask_file" default="infra1_mask.png" description="Generated mask, written to mask_dir"/>
 
   <node pkg="defraction_map_finder" exec="dump_mask" name="dump_mask" output="screen"
-        args="$(var config_path) $(var output_mask_path)"/>
+        args="$(var param_dir)/$(var camera_file) $(var mask_dir)/$(var mask_file)"/>
 </launch>

@@ -1,0 +1,9 @@
+<launch>
+  <arg name="param_dir" default="$(find-pkg-share defraction_map_finder)/config"/>
+  <arg name="camera_file" default="infra1_config.yaml" description="Pinax camera config, resolved inside param_dir"/>
+  <arg name="map_dir" default="$(env HOME)/.ros"/>
+  <arg name="map_file" default="infra1_lut.yaml" description="Generated correction map, written to map_dir"/>
+
+  <node pkg="defraction_map_finder" exec="defraction_map_finder" name="defraction_map_finder" output="screen"
+        args="$(var param_dir)/$(var camera_file) $(var map_dir)/$(var map_file)"/>
+</launch>
