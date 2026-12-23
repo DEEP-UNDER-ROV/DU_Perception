@@ -1,0 +1,56 @@
+<launch>
+  <arg name="param_dir" default="$(find-pkg-share rov_vision)/config"/>
+  <arg name="left_camera_file" default="left_camera.yaml"/>
+  <arg name="right_camera_file" default="right_camera.yaml"/>
+  <arg name="stereo_file" default="stereo_params.yaml"/>
+  <arg name="apriltag_file" default="apriltag.yaml"/>
+  <arg name="velocity_file" default="tag_velocity_estimator.yaml"/>
+  <arg name="left_image_topic" default="/corrected/left/image_raw"/>
+  <arg name="right_image_topic" default="/corrected/right/image_raw"/>
+  <!-- image_transport takes camera_info from next to the image topic, a remap of camera_info is ignored -->
+  <arg name="left_info_topic" default="/corrected/left/camera_info"/>
+  <arg name="right_info_topic" default="/corrected/right/camera_info"/>
+  <arg name="use_velocity" default="true" description="Run tag_velocity_estimator on /apriltag/corners"/>
+  <arg name="use_sim" default="false"/>
+
+  <include file="$(find-pkg-share rov_vision)/launch/camera_info.launch.xml">
+    <arg name="param_dir" value="$(var param_dir)"/>
+    <arg name="left_camera_file" value="$(var left_camera_file)"/>
+    <arg name="right_camera_file" value="$(var right_camera_file)"/>
+    <arg name="stereo_file" value="$(var stereo_file)"/>
+    <arg name="left_image_topic" value="$(var left_image_topic)"/>
+    <arg name="right_image_topic" value="$(var right_image_topic)"/>
+    <arg name="left_info_topic" value="$(var left_info_topic)"/>
+    <arg name="right_info_topic" value="$(var right_info_topic)"/>
+    <arg name="use_sim" value="$(var use_sim)"/>
+  </include>
+
+  <node pkg="apriltag_ros" exec="apriltag_node" name="apriltag_node_left" output="screen">
+    <param from="$(var param_dir)/$(var apriltag_file)"/>
+    <param name="use_sim_time" value="$(var use_sim)"/>
+    <remap from="image_rect" to="$(var left_image_topic)"/>
+    <remap from="detections" to="/detection1"/>
+  </node>
+
+  <node pkg="apriltag_ros" exec="apriltag_node" name="apriltag_node_right" output="screen">
+    <param from="$(var param_dir)/$(var apriltag_file)"/>
+    <param name="use_sim_time" value="$(var use_sim)"/>
+    <remap from="image_rect" to="$(var right_image_topic)"/>
+    <remap from="detections" to="/detection2"/>
+  </node>
+
+  <node pkg="rov_vision" exec="stereo_triangulator" name="stereo_triangulate_node" output="screen">
+    <param name="detection1_topic" value="/detection1"/>
+    <param name="detection2_topic" value="/detection2"/>
+    <param name="left_camera_info_topic" value="$(var left_info_topic)"/>
+    <param name="right_camera_info_topic" value="$(var right_info_topic)"/>
+    <param name="corners_topic" value="/apriltag/corners"/>
+    <param name="use_sim_time" value="$(var use_sim)"/>
+  </node>
+
+  <include file="$(find-pkg-share rov_vision)/launch/tag_velocity_estimator.launch.xml" if="$(var use_velocity)">
+    <arg name="param_dir" value="$(var param_dir)"/>
+    <arg name="velocity_file" value="$(var velocity_file)"/>
+    <arg name="use_sim" value="$(var use_sim)"/>
+  </include>
+</launch>

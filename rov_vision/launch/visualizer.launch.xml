@@ -1,7 +1,0 @@
-<launch>
-  <arg name="params_file" default="$(find-pkg-share rov_vision)/config/visualizer.yaml"/>
-
-  <node pkg="rov_vision" exec="visualizer" name="visualizer" output="screen">
-    <param from="$(var params_file)"/>
-  </node>
-</launch>

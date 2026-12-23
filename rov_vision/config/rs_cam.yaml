@@ -1,0 +1,12 @@
+# Flat keys, the format rs_launch.py reads.
+enable_gyro: true
+enable_accel: true
+gyro_fps: 200
+accel_fps: 200
+unite_imu_method: 2                  # 0 none, 1 copy, 2 linear interpolation; use 1 if /camera/imu stops
+enable_color: true
+enable_depth: false
+enable_infra1: true
+enable_infra2: true
+enable_sync: true
+depth_module.emitter_enabled: 0      # IR projector off

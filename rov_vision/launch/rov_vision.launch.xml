@@ -1,0 +1,67 @@
+<launch>
+  <arg name="param_dir" default="$(find-pkg-share rov_vision)/config"/>
+  <arg name="rs_cam_file" default="rs_cam.yaml"/>
+  <arg name="imu_filter_file" default="imu_filter.yaml"/>
+  <arg name="camera_file" default="camera.yaml"/>
+  <arg name="depth_estimation_file" default="depth_estimation.yaml"/>
+  <arg name="streamer_file" default="streamer.yaml"/>
+  <arg name="left_camera_file" default="left_camera.yaml"/>
+  <arg name="right_camera_file" default="right_camera.yaml"/>
+  <arg name="stereo_file" default="stereo_params.yaml"/>
+  <arg name="apriltag_file" default="apriltag.yaml"/>
+  <arg name="velocity_file" default="tag_velocity_estimator.yaml"/>
+
+  <arg name="left_image_topic" default="/corrected/left/image_raw"/>
+  <arg name="right_image_topic" default="/corrected/right/image_raw"/>
+  <arg name="left_info_topic" default="/corrected/left/camera_info"/>
+  <arg name="right_info_topic" default="/corrected/right/camera_info"/>
+
+  <arg name="use_camera" default="true" description="Start the RealSense driver, ignored when use_sim is true"/>
+  <arg name="use_depth_estimation" default="true"/>
+  <arg name="use_streamer" default="true"/>
+  <arg name="use_apriltag" default="true"/>
+  <arg name="use_tag_velocity" default="true"/>
+  <arg name="use_sim" default="false"/>
+
+  <group unless="$(var use_sim)">
+    <include file="$(find-pkg-share rov_vision)/launch/rs_cam.launch.xml" if="$(var use_camera)">
+      <arg name="param_dir" value="$(var param_dir)"/>
+      <arg name="rs_cam_file" value="$(var rs_cam_file)"/>
+      <arg name="imu_filter_file" value="$(var imu_filter_file)"/>
+    </include>
+  </group>
+
+  <group if="$(var use_depth_estimation)">
+    <include file="$(find-pkg-share rov_vision)/launch/depth_estimation.launch.xml">
+      <arg name="param_dir" value="$(var param_dir)"/>
+      <arg name="camera_file" value="$(var camera_file)"/>
+      <arg name="depth_estimation_file" value="$(var depth_estimation_file)"/>
+      <arg name="use_sim" value="$(var use_sim)"/>
+    </include>
+  </group>
+
+  <group if="$(var use_streamer)">
+    <include file="$(find-pkg-share rov_vision)/launch/streamer.launch.xml">
+      <arg name="param_dir" value="$(var param_dir)"/>
+      <arg name="streamer_file" value="$(var streamer_file)"/>
+      <arg name="use_sim" value="$(var use_sim)"/>
+    </include>
+  </group>
+
+  <group if="$(var use_apriltag)">
+    <include file="$(find-pkg-share rov_vision)/launch/apriltag.launch.xml">
+      <arg name="param_dir" value="$(var param_dir)"/>
+      <arg name="left_camera_file" value="$(var left_camera_file)"/>
+      <arg name="right_camera_file" value="$(var right_camera_file)"/>
+      <arg name="stereo_file" value="$(var stereo_file)"/>
+      <arg name="apriltag_file" value="$(var apriltag_file)"/>
+      <arg name="velocity_file" value="$(var velocity_file)"/>
+      <arg name="left_image_topic" value="$(var left_image_topic)"/>
+      <arg name="right_image_topic" value="$(var right_image_topic)"/>
+      <arg name="left_info_topic" value="$(var left_info_topic)"/>
+      <arg name="right_info_topic" value="$(var right_info_topic)"/>
+      <arg name="use_velocity" value="$(var use_tag_velocity)"/>
+      <arg name="use_sim" value="$(var use_sim)"/>
+    </include>
+  </group>
+</launch>

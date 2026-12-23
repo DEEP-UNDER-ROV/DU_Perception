@@ -1,31 +1,39 @@
 <launch>
+  <arg name="param_dir" default="$(find-pkg-share rov_vision)/config"/>
+  <arg name="left_camera_file" default="left_camera.yaml"/>
+  <arg name="right_camera_file" default="right_camera.yaml"/>
+  <arg name="stereo_file" default="stereo_params.yaml"/>
+  <arg name="left_image_topic" default="/corrected/left/image_raw"/>
+  <arg name="right_image_topic" default="/corrected/right/image_raw"/>
+  <arg name="left_info_topic" default="/corrected/left/camera_info"/>
+  <arg name="right_info_topic" default="/corrected/right/camera_info"/>
+  <arg name="use_sim" default="false"/>
 
-  <arg name="left_camera_yaml"
-       default="$(find-pkg-share rov_vision)/config/left_camera.yaml"/>
-  <arg name="right_camera_yaml"
-       default="$(find-pkg-share rov_vision)/config/right_camera.yaml"/>
+  <!-- the sim already has the D455 optical frames in tf; the real stereo pair gets its own -->
+  <let name="left_frame" value="camera_infra1_optical_frame" if="$(var use_sim)"/>
+  <let name="left_frame" value="left_camera_optical_frame" unless="$(var use_sim)"/>
+  <let name="right_frame" value="camera_infra2_optical_frame" if="$(var use_sim)"/>
+  <let name="right_frame" value="right_camera_optical_frame" unless="$(var use_sim)"/>
+  <let name="right_parent_frame" value="" if="$(var use_sim)"/>
+  <let name="right_parent_frame" value="$(var left_frame)" unless="$(var use_sim)"/>
 
-  <node pkg="rov_vision"
-        exec="camera_info_publisher"
-        name="left_camera_info_publisher"
-        output="screen">
-    <param name="camera_info_url" value="file://$(var left_camera_yaml)"/>
-    <param name="camera_name"     value="left_camera"/>
-    <param name="topic"           value="/rov/left/camera_info"/>
-    <param name="frame_id"        value="left_camera_optical_frame"/>
+  <node pkg="rov_vision" exec="camera_info_publisher" name="left_camera_info_publisher" output="screen">
+    <param name="camera_info_url" value="file://$(var param_dir)/$(var left_camera_file)"/>
+    <param name="camera_name" value="left_camera"/>
+    <param name="topic" value="$(var left_info_topic)"/>
+    <param name="frame_id" value="$(var left_frame)"/>
+    <param name="sync_topic" value="$(var left_image_topic)"/>
+    <param name="use_sim_time" value="$(var use_sim)"/>
   </node>
 
-  <node pkg="rov_vision"
-        exec="camera_info_publisher"
-        name="right_camera_info_publisher"
-        output="screen">
-    <param name="camera_info_url"  value="file://$(var right_camera_yaml)"/>
-    <param name="camera_name"      value="right_camera"/>
-    <param name="topic"            value="/rov/right/camera_info"/>
-    <param name="frame_id"         value="right_camera_optical_frame"/>
-    <param name="parent_frame_id"  value="left_camera_optical_frame"/>
-    <param name="baseline"         value="0.09527"/>
-    <param name="bf"               value="40.987654"/>
+  <node pkg="rov_vision" exec="camera_info_publisher" name="right_camera_info_publisher" output="screen">
+    <param from="$(var param_dir)/$(var stereo_file)"/>
+    <param name="camera_info_url" value="file://$(var param_dir)/$(var right_camera_file)"/>
+    <param name="camera_name" value="right_camera"/>
+    <param name="topic" value="$(var right_info_topic)"/>
+    <param name="frame_id" value="$(var right_frame)"/>
+    <param name="parent_frame_id" value="$(var right_parent_frame)" type="str"/>
+    <param name="sync_topic" value="$(var right_image_topic)"/>
+    <param name="use_sim_time" value="$(var use_sim)"/>
   </node>
-
 </launch>

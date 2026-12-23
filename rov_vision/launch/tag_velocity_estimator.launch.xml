@@ -1,8 +1,10 @@
 <launch>
-  <node pkg="rov_vision"
-        exec="tag_velocity_estimator"
-        output="screen">
-    <param from="$(find-pkg-share rov_vision)/config/tag_velocity_estimator.yaml"/>
-  </node>
+  <arg name="param_dir" default="$(find-pkg-share rov_vision)/config"/>
+  <arg name="velocity_file" default="tag_velocity_estimator.yaml"/>
+  <arg name="use_sim" default="false"/>
 
+  <node pkg="rov_vision" exec="tag_velocity_estimator" name="velocity_estimator_node" output="screen">
+    <param from="$(var param_dir)/$(var velocity_file)"/>
+    <param name="use_sim_time" value="$(var use_sim)"/>
+  </node>
 </launch>
