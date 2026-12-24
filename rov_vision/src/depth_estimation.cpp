@@ -73,11 +73,11 @@ DepthEstimation::DepthEstimation(const rclcpp::NodeOptions& options)
 
 void DepthEstimation::declare_all_parameters() {
   topic_ir1_ =
-      P<std::string>("topics.infra1", "/camera/camera/infra1/image_rect_raw");
+      P<std::string>("topics.infra1", "/rov_perception/camera/infra1/image_rect_raw");
   topic_ir2_ =
-      P<std::string>("topics.infra2", "/camera/camera/infra2/image_rect_raw");
-  topic_viz_ = P<std::string>("topics.depth_viz", "/depth_estimation/image_viz");
-  topic_depth_ = P<std::string>("topics.depth", "/depth_estimation/depth");
+      P<std::string>("topics.infra2", "/rov_perception/camera/infra2/image_rect_raw");
+  topic_viz_ = P<std::string>("topics.depth_viz", "/rov_perception/depth_estimation/image_viz");
+  topic_depth_ = P<std::string>("topics.depth", "/rov_perception/depth_estimation/depth");
   qos_reliable_ = P<bool>("qos.reliable", false);
   qos_depth_ = std::max<int>(1, P<int>("qos.depth", 2));
 

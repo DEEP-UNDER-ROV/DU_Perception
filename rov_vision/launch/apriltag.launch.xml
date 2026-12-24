@@ -5,12 +5,12 @@
   <arg name="stereo_file" default="stereo_params.yaml"/>
   <arg name="apriltag_file" default="apriltag.yaml"/>
   <arg name="velocity_file" default="tag_velocity_estimator.yaml"/>
-  <arg name="left_image_topic" default="/corrected/left/image_raw"/>
-  <arg name="right_image_topic" default="/corrected/right/image_raw"/>
+  <arg name="left_image_topic" default="/rov_perception/corrected/left/image_raw"/>
+  <arg name="right_image_topic" default="/rov_perception/corrected/right/image_raw"/>
   <!-- image_transport takes camera_info from next to the image topic, a remap of camera_info is ignored -->
-  <arg name="left_info_topic" default="/corrected/left/camera_info"/>
-  <arg name="right_info_topic" default="/corrected/right/camera_info"/>
-  <arg name="use_velocity" default="true" description="Run tag_velocity_estimator on /apriltag/corners"/>
+  <arg name="left_info_topic" default="/rov_perception/corrected/left/camera_info"/>
+  <arg name="right_info_topic" default="/rov_perception/corrected/right/camera_info"/>
+  <arg name="use_velocity" default="true" description="Run tag_velocity_estimator on /rov_perception/apriltag/corners"/>
   <arg name="use_sim" default="false"/>
 
   <include file="$(find-pkg-share rov_vision)/launch/camera_info.launch.xml">
@@ -29,22 +29,22 @@
     <param from="$(var param_dir)/$(var apriltag_file)"/>
     <param name="use_sim_time" value="$(var use_sim)"/>
     <remap from="image_rect" to="$(var left_image_topic)"/>
-    <remap from="detections" to="/detection1"/>
+    <remap from="detections" to="/rov_perception/detection1"/>
   </node>
 
   <node pkg="apriltag_ros" exec="apriltag_node" name="apriltag_node_right" output="screen">
     <param from="$(var param_dir)/$(var apriltag_file)"/>
     <param name="use_sim_time" value="$(var use_sim)"/>
     <remap from="image_rect" to="$(var right_image_topic)"/>
-    <remap from="detections" to="/detection2"/>
+    <remap from="detections" to="/rov_perception/detection2"/>
   </node>
 
   <node pkg="rov_vision" exec="stereo_triangulator" name="stereo_triangulate_node" output="screen">
-    <param name="detection1_topic" value="/detection1"/>
-    <param name="detection2_topic" value="/detection2"/>
+    <param name="detection1_topic" value="/rov_perception/detection1"/>
+    <param name="detection2_topic" value="/rov_perception/detection2"/>
     <param name="left_camera_info_topic" value="$(var left_info_topic)"/>
     <param name="right_camera_info_topic" value="$(var right_info_topic)"/>
-    <param name="corners_topic" value="/apriltag/corners"/>
+    <param name="corners_topic" value="/rov_perception/apriltag/corners"/>
     <param name="use_sim_time" value="$(var use_sim)"/>
   </node>
 

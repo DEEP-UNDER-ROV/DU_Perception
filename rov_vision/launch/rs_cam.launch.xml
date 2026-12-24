@@ -5,13 +5,14 @@
 
   <group>
     <include file="$(find-pkg-share realsense2_camera)/launch/rs_launch.py">
-      <arg name="camera_namespace" value=""/>
+      <arg name="camera_namespace" value="rov_perception"/>
       <arg name="config_file" value="$(var param_dir)/$(var rs_cam_file)"/>
     </include>
   </group>
 
   <node pkg="imu_filter_madgwick" exec="imu_filter_madgwick_node" output="screen">
     <param from="$(var param_dir)/$(var imu_filter_file)"/>
-    <remap from="imu/data_raw" to="/camera/imu"/>
+    <remap from="imu/data_raw" to="/rov_perception/camera/imu"/>
+    <remap from="imu/data" to="/rov_perception/imu/data"/>
   </node>
 </launch>

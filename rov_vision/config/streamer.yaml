@@ -1,10 +1,10 @@
 streamer:
   ros__parameters:
     topics:
-      color: /camera/color/image_raw
-      depth_viz: /depth_estimation/image_viz
-      enable: /depth_estimation/enable   # "" = don't control depth_estimation
-      output: /streamer/image
+      color: /rov_perception/camera/color/image_raw
+      depth_viz: /rov_perception/depth_estimation/image_viz
+      enable: /rov_perception/depth_estimation/enable   # "" = don't control depth_estimation
+      output: /rov_perception/streamer/image
 
     qos:
       reliable: true

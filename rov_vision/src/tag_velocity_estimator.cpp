@@ -3,9 +3,9 @@
 namespace rov_vision {
 
 VelocityEstimator::VelocityEstimator() : Node("velocity_estimator_node") {
-  this->declare_parameter<std::string>("corners_topic", "/apriltag/corners");
-  this->declare_parameter<std::string>("velocity_topic", "camera_velocity");
-  this->declare_parameter<std::string>("marker_topic", "velocity_marker");
+  this->declare_parameter<std::string>("corners_topic", "/rov_perception/apriltag/corners");
+  this->declare_parameter<std::string>("velocity_topic", "/rov_perception/camera_velocity");
+  this->declare_parameter<std::string>("marker_topic", "/rov_perception/velocity_marker");
   this->declare_parameter<double>("min_dt", 1e-3);
   this->declare_parameter<double>("max_dt", 0.5);
   this->declare_parameter<double>("marker_scale", 1.0);

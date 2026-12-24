@@ -144,11 +144,11 @@ Streamer::Streamer(const rclcpp::NodeOptions& options)
 
 void Streamer::declare_all_parameters() {
   topic_color_ =
-      P<std::string>("topics.color", "/camera/camera/color/image_raw");
+      P<std::string>("topics.color", "/rov_perception/camera/color/image_raw");
   topic_depth_viz_ =
-      P<std::string>("topics.depth_viz", "/depth_estimation/image_viz");
-  topic_enable_ = P<std::string>("topics.enable", "/depth_estimation/enable");
-  topic_out_ = P<std::string>("topics.output", "/streamer/image");
+      P<std::string>("topics.depth_viz", "/rov_perception/depth_estimation/image_viz");
+  topic_enable_ = P<std::string>("topics.enable", "/rov_perception/depth_estimation/enable");
+  topic_out_ = P<std::string>("topics.output", "/rov_perception/streamer/image");
   qos_reliable_ = P<bool>("qos.reliable", true);
   qos_depth_ = std::max<int>(1, P<int>("qos.depth", 2));
 

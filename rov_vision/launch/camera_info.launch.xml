@@ -3,10 +3,10 @@
   <arg name="left_camera_file" default="left_camera.yaml"/>
   <arg name="right_camera_file" default="right_camera.yaml"/>
   <arg name="stereo_file" default="stereo_params.yaml"/>
-  <arg name="left_image_topic" default="/corrected/left/image_raw"/>
-  <arg name="right_image_topic" default="/corrected/right/image_raw"/>
-  <arg name="left_info_topic" default="/corrected/left/camera_info"/>
-  <arg name="right_info_topic" default="/corrected/right/camera_info"/>
+  <arg name="left_image_topic" default="/rov_perception/corrected/left/image_raw"/>
+  <arg name="right_image_topic" default="/rov_perception/corrected/right/image_raw"/>
+  <arg name="left_info_topic" default="/rov_perception/corrected/left/camera_info"/>
+  <arg name="right_info_topic" default="/rov_perception/corrected/right/camera_info"/>
   <arg name="use_sim" default="false"/>
 
   <!-- the sim already has the D455 optical frames in tf; the real stereo pair gets its own -->

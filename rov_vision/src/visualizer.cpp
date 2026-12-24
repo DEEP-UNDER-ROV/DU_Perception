@@ -189,13 +189,13 @@ class Visualizer : public rclcpp::Node {
 
   void declare_all_parameters() {
     topic_color_ =
-        P<std::string>("topics.color", "/camera/camera/color/image_raw");
+        P<std::string>("topics.color", "/rov_perception/camera/color/image_raw");
     topic_ir1_ =
-        P<std::string>("topics.infra1", "/camera/camera/infra1/image_rect_raw");
+        P<std::string>("topics.infra1", "/rov_perception/camera/infra1/image_rect_raw");
     topic_ir2_ =
-        P<std::string>("topics.infra2", "/camera/camera/infra2/image_rect_raw");
-    topic_out_ = P<std::string>("topics.output", "/visualizer/image");
-    topic_depth_ = P<std::string>("topics.depth", "/visualizer/depth");
+        P<std::string>("topics.infra2", "/rov_perception/camera/infra2/image_rect_raw");
+    topic_out_ = P<std::string>("topics.output", "/rov_perception/visualizer/image");
+    topic_depth_ = P<std::string>("topics.depth", "/rov_perception/visualizer/depth");
     qos_reliable_ = P<bool>("qos.reliable", false);
     qos_depth_ = std::max<int>(1, P<int>("qos.depth", 2));
 

@@ -7,13 +7,13 @@ using std::placeholders::_2;
 namespace rov_vision {
 
 StereoTriangulator::StereoTriangulator() : Node("stereo_triangulate_node") {
-  this->declare_parameter<std::string>("detection1_topic", "/detection1");
-  this->declare_parameter<std::string>("detection2_topic", "/detection2");
+  this->declare_parameter<std::string>("detection1_topic", "/rov_perception/detection1");
+  this->declare_parameter<std::string>("detection2_topic", "/rov_perception/detection2");
   this->declare_parameter<std::string>("left_camera_info_topic",
-                                       "/rov/left/camera_info");
+                                       "/rov_perception/left/camera_info");
   this->declare_parameter<std::string>("right_camera_info_topic",
-                                       "/rov/right/camera_info");
-  this->declare_parameter<std::string>("corners_topic", "/apriltag/corners");
+                                       "/rov_perception/right/camera_info");
+  this->declare_parameter<std::string>("corners_topic", "/rov_perception/apriltag/corners");
 
   const auto det1_topic = this->get_parameter("detection1_topic").as_string();
   const auto det2_topic = this->get_parameter("detection2_topic").as_string();

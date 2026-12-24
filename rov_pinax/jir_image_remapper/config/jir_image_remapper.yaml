@@ -2,7 +2,7 @@ stereo_remapper_node:
   ros__parameters:
     stereo: true
     image_transport: "raw"
-    left_input_topic: "/camera/infra1/image_rect_raw"
-    right_input_topic: "/camera/infra2/image_rect_raw"
-    left_output_topic: "/corrected/left/image_raw"
-    right_output_topic: "/corrected/right/image_raw"
+    left_input_topic: "/rov_perception/camera/infra1/image_rect_raw"
+    right_input_topic: "/rov_perception/camera/infra2/image_rect_raw"
+    left_output_topic: "/rov_perception/corrected/left/image_raw"
+    right_output_topic: "/rov_perception/corrected/right/image_raw"

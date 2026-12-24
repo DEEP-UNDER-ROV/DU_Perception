@@ -4,10 +4,10 @@ depth_estimation:
     lazy: true
 
     topics:
-      infra1: /corrected/left/image_raw
-      infra2: /corrected/right/image_raw
-      depth_viz: /depth_estimation/image_viz
-      depth: /depth_estimation/depth
+      infra1: /rov_perception/corrected/left/image_raw
+      infra2: /rov_perception/corrected/right/image_raw
+      depth_viz: /rov_perception/depth_estimation/image_viz
+      depth: /rov_perception/depth_estimation/depth
 
     qos:
       reliable: false

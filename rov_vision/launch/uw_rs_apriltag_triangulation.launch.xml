@@ -16,8 +16,8 @@
 
   <include file="$(find-pkg-share rov_vision)/launch/apriltag.launch.xml">
     <arg name="param_dir" value="$(var param_dir)"/>
-    <arg name="left_info_topic" value="/rov/left/camera_info"/>
-    <arg name="right_info_topic" value="/rov/right/camera_info"/>
+    <arg name="left_info_topic" value="/rov_perception/left/camera_info"/>
+    <arg name="right_info_topic" value="/rov_perception/right/camera_info"/>
     <arg name="use_velocity" value="false"/>
   </include>
 </launch>

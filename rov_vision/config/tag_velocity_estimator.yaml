@@ -1,5 +1,5 @@
 velocity_estimator_node:
   ros__parameters:
-    corners_topic: "/apriltag/corners"
-    velocity_topic: "camera_velocity"
-    marker_topic: "velocity_marker"
+    corners_topic: "/rov_perception/apriltag/corners"
+    velocity_topic: "/rov_perception/camera_velocity"
+    marker_topic: "/rov_perception/velocity_marker"
