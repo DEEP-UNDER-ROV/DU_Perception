@@ -9,13 +9,9 @@
   <arg name="right_info_topic" default="/rov_perception/corrected/right/camera_info"/>
   <arg name="use_sim" default="false"/>
 
-  <!-- the sim already has the D455 optical frames in tf; the real stereo pair gets its own -->
-  <let name="left_frame" value="camera_infra1_optical_frame" if="$(var use_sim)"/>
-  <let name="left_frame" value="left_camera_optical_frame" unless="$(var use_sim)"/>
-  <let name="right_frame" value="camera_infra2_optical_frame" if="$(var use_sim)"/>
-  <let name="right_frame" value="right_camera_optical_frame" unless="$(var use_sim)"/>
-  <let name="right_parent_frame" value="" if="$(var use_sim)"/>
-  <let name="right_parent_frame" value="$(var left_frame)" unless="$(var use_sim)"/>
+  <!-- frames of the images, same names in the sim and from the RealSense driver -->
+  <arg name="left_frame" default="camera_infra1_optical_frame"/>
+  <arg name="right_frame" default="camera_infra2_optical_frame"/>
 
   <node pkg="rov_vision" exec="camera_info_publisher" name="left_camera_info_publisher" output="screen">
     <param name="camera_info_url" value="file://$(var param_dir)/$(var left_camera_file)"/>
@@ -32,7 +28,6 @@
     <param name="camera_name" value="right_camera"/>
     <param name="topic" value="$(var right_info_topic)"/>
     <param name="frame_id" value="$(var right_frame)"/>
-    <param name="parent_frame_id" value="$(var right_parent_frame)" type="str"/>
     <param name="sync_topic" value="$(var right_image_topic)"/>
     <param name="use_sim_time" value="$(var use_sim)"/>
   </node>

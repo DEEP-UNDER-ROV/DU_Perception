@@ -15,6 +15,7 @@ apriltag_node_right:
     family: 36h11
     size: 0.2065
     max_hamming: 2
+    pose_estimation_method: ""           # the left node publishes the tag tf
     detector:
       threads: 1
       decimate: 1.0
